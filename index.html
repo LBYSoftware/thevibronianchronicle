@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Vibronian Chronicle: a point-and-click adventure set in Scotland</title>
+<meta name="description" content="Get lost in Scotland without leaving the sofa. A point-and-click adventure with scenery based on real places, plus myths, legends and a heap of Easter eggs.">
+<meta name="theme-color" content="#0c1016">
+<link rel="canonical" href="https://lbysoftware.co.uk/thevibronianchronicle/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Vibronian Chronicle">
+<meta property="og:description" content="Get lost in Scotland without leaving the sofa. Midges not included.">
+<meta property="og:url" content="https://lbysoftware.co.uk/thevibronianchronicle/">
+<meta property="og:image" content="https://lbysoftware.co.uk/thevibronianchronicle/images/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/Cinzel-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;font-weight:500;src:url(fonts/CormorantGaramond-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/CormorantGaramond-SemiBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;font-style:italic;src:url(fonts/IMFellEnglish-Italic.woff2) format("woff2");font-display:swap}
+:root{--night:#0c1016;--slate:#151c26;--cream:#eee3cd;--dim:#bfb5a1;--lamp:#eab265;--rim:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--cream);font:500 1.32rem/1.5 Cormorant,Georgia,serif;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:var(--lamp);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--lamp);outline-offset:4px}
+h2{font:500 clamp(1.75rem,3.6vw,2.8rem)/1.18 Cinzel,Georgia,serif;margin:0 0 .6em;text-wrap:balance}
+p{margin:0 0 1em;max-width:36em}p:last-child{margin-bottom:0}
+.aside{font:italic 400 1.35em/1.35 Fell,Georgia,serif;color:var(--lamp)}
+
+.hero{position:relative;min-height:min(100svh,1000px);display:flex;align-items:center;overflow:hidden}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:76% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1016d9 0,#0c101699 38%,transparent 66%),linear-gradient(0deg,var(--night) 0,transparent 22%)}
+.title{position:relative;z-index:1;padding:var(--rim);width:min(100%,780px)}
+h1{margin:0;font:500 clamp(2.5rem,6.1vw,5rem)/1 Cinzel,Georgia,serif;text-shadow:0 3px 18px #000}
+h1 small{display:block;font-size:.4em;margin-bottom:.35em}
+.waves{width:110px;margin:1.3rem 0 1.1rem;fill:var(--lamp);display:block}
+.title .aside{margin:0 0 1.3rem;text-shadow:0 2px 12px #000}
+.soon{display:inline-block;margin:0;padding:.45em 1em;border:1px solid var(--lamp);background:#0c1016cc;font-weight:600}
+
+section{padding:clamp(64px,9vw,128px) var(--rim)}
+.in{max-width:1240px;margin:auto}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.split.flip>div{order:2}
+figure{margin:0}figcaption{margin-top:.55rem;font:italic 400 1.15rem/1.35 Fell,Georgia,serif;color:var(--dim)}
+
+.band{padding:0}
+.band>img,.band video{height:min(82vh,820px);object-fit:cover;object-position:50% 50%}.band>img{object-position:50% 8%}
+.band figcaption{padding:0 var(--rim);max-width:calc(1240px + 2*var(--rim));margin:.55rem auto 0}
+.under{padding:clamp(32px,4vw,56px) var(--rim) clamp(64px,9vw,128px);max-width:calc(1240px + 2*var(--rim));margin:auto}
+video{display:block;width:100%;height:auto;background:#000}
+.clip{position:relative}
+.clip button{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;border:1px solid #eee3cd80;border-radius:50%;background:#0c1016b8;cursor:pointer}
+.clip.low button{top:auto;bottom:12px}
+.clip button::before{content:"";position:absolute;inset:0;margin:auto;width:14px;height:16px;background:var(--cream);clip-path:polygon(10% 0,100% 50%,10% 100%)}
+.clip.on button::before{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.clip button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.shops{background:var(--slate)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.5vw,36px);margin-top:clamp(36px,4.5vw,64px)}
+.early{margin:1rem 0 0;font-weight:600;text-shadow:0 1px 8px #000}
+.join{background:var(--lamp);color:#1a120a}.join a{color:inherit;font-weight:600}
+.join .big{display:inline-block;margin-top:.5rem;padding:.6em 1.2em;background:#1a120a;color:var(--cream);text-decoration:none}.join .big:hover{background:#38270f}
+.join .big:focus-visible{outline-color:#1a120a}
+footer{padding:56px var(--rim);text-align:center;color:var(--dim);font-size:1.1rem}
+footer img{width:170px;margin:0 auto 1rem}footer p{margin:0 auto}
+
+html{scroll-behavior:smooth}
+@media(max-width:820px){
+.hero{display:block;min-height:0}
+.title{padding-bottom:0}
+.hero>img{position:static;height:auto;aspect-ratio:4/5;object-position:79% 50%;margin-top:-20px}
+.hero{display:flex;flex-direction:column-reverse}
+.hero::after{background:linear-gradient(0deg,var(--night) 0,transparent 14%)}
+.hero>img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+.early{position:relative;z-index:2}
+.split,.split.flip,.pair{grid-template-columns:1fr}.split.flip>div{order:0}
+.band>img,.band video{height:auto;aspect-ratio:4/3}
+.join .in,.join h2{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<img src="images/alice-overlooking-cala-sorn.webp" width="1672" height="941" alt="Alice, with long red hair, and her cat Callum look out over the harbour village of Cala Sorn at dusk" fetchpriority="high">
+<div class="title">
+<h1><small>The</small>Vibronian Chronicle</h1>
+<svg class="waves" viewBox="0 0 220 104" aria-hidden="true"><path d="M12 34 C45 3 75 7 110 23 C146 40 177 37 208 10 C184 46 149 55 108 37 C73 21 43 19 12 34 Z"/><path d="M8 57 C42 25 74 29 109 45 C146 62 178 60 212 31 C187 69 150 78 107 59 C73 44 41 42 8 57 Z"/><path d="M13 79 C47 48 78 51 112 66 C148 82 177 80 207 55 C184 88 149 96 110 80 C77 66 46 64 13 79 Z"/></svg>
+<p class="aside">Get lost in Scotland without leaving the sofa. Midges not included.</p>
+<p class="soon">Act I demo coming soon to Steam</p>
+<p class="early"><a href="#play-early">Want to play it early?</a></p>
+</div>
+</header>
+<main>
+<section class="band"><figure><div class="clip"><video src="video/shore.mp4" poster="video/shore.jpg" width="1440" height="720" muted loop playsinline preload="none" aria-label="A wave breaks on the rocks below a row of cottages, with smoke rising from the chimneys"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>The shore path. Everything moving on this page is the game itself.</figcaption></figure>
+<div class="under"><h2>Welcome to Cala Sorn</h2>
+<p>It's a small village on Scotland's west coast where everyone knows everyone, and most of them have an opinion about it. You won't find it on a map, but the scenery is based on real places, so you might recognise the odd corner.</p></div></section>
+
+<section class="shops"><div class="in">
+<div class="split">
+<div><h2>Wander about. Poke your nose in.</h2>
+<p>The Vibronian Chronicle is a point-and-click adventure. You explore painted scenes, talk to people, pick things up, solve puzzles and piece together what's going on.</p>
+<p>Take your time. The kettle's on, the neighbours are out for a blether, and nobody's rushing you.</p></div>
+<figure><div class="clip"><video src="video/village-square.mp4" poster="video/village-square.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A man walks a small black dog across the wet village square in front of the shops"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>The square. The postbox feels the cold.</figcaption></figure>
+</div>
+<div class="pair"><figure><div class="clip"><video src="video/shop-chat.mp4" poster="video/shop-chat.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Alice asks the shopkeeper about toasted oats and learns the traditional ones came from Birmingham"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>“Those ‘traditional’ ones? Have a look at the back, hen. They came from Birmingham.”</figcaption></figure><figure><div class="clip"><video src="video/carrick-lane.mp4" poster="video/carrick-lane.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Rain falls on a stone cottage with a lit lantern, and a tabby cat sits on the doorstep"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Callum. He turns up wherever he likes.</figcaption></figure></div>
+</div></section>
+
+<section><div class="in split flip">
+<div><h2>Meet Alice</h2>
+<p>Alice Carrick turns thirteen today. She has a notebook, a cat and a lot of questions, and it's becoming clear that her family have been keeping something from her.</p>
+<p>What they've been keeping is the game, so we'll leave that there. Her story runs over five acts, through the myths, customs and legends of Scotland. In this telling, the old stories tend to have a reason behind them.</p></div>
+<figure><img src="images/alice-and-morag.webp" width="1400" height="788" loading="lazy" alt="Alice and Morag sit with mugs at a wooden table by lamplight"><figcaption>Morag has a lighthouse, a kettle and more answers than she lets on</figcaption></figure>
+</div></section>
+
+<section class="shops"><div class="in">
+<h2>Mind the locals</h2>
+<p>There's a hat shop that does coffee, a hardware shop with a very honest name, and always somebody at the counter with something to say.</p>
+<div class="pair"><figure><img src="images/hatbucks.webp" width="1400" height="788" loading="lazy" alt="Alice waves to the owner of a shop full of hats with a coffee machine on the counter"><figcaption>Hatbucks</figcaption></figure><figure><img src="images/dae-it-yerself.webp" width="1400" height="788" loading="lazy" alt="Alice in a hardware shop lined with tools, with the shopkeeper at his workbench"><figcaption>Dae It Yerself</figcaption></figure></div>
+</div></section>
+
+<section class="band"><img src="images/lighthouse.webp" width="1400" height="788" loading="lazy" alt="A stone causeway leading to the lighthouse at sunset">
+<div class="under"><h2>Then it takes you travelling</h2>
+<p>Later acts leave the village and head out across Scotland, on real train lines and real ferry crossings. If you fall for somewhere in the game, you can go and stand there yourself. Bring a jacket.</p></div></section>
+
+<section class="shops"><div class="in">
+<h2>There are games inside the game</h2>
+<p>If you grew up with cassette loading screens, dial-up and a Turbo button nobody could explain, there's a lot tucked away in here for you. That includes whole games you can sit down and play.</p>
+<div class="pair"><figure><div class="clip low"><video src="video/highland-fighters.mp4" poster="video/highland-fighters.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Two pixel art fighters trade blows in a rainy Glasgow square"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Highland Fighters. A square go in the square.</figcaption></figure><figure><div class="clip low"><video src="video/capibaras.mp4" poster="video/capibaras.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A capybara runs and jumps along a quay past large pelicans"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Capibaras. The pelicans are friendly.</figcaption></figure></div>
+</div></section>
+
+<section><div class="in">
+<h2>How it's made</h2>
+<p>Hello, I'm Ste, an Italian dad living in Scotland. The game comes from a book I spent four years writing, which is due out in 2027.</p>
+<p>I'm a solo developer and I use AI as a production tool. It's how one person can build a world this size. The story, the humour and the characters come from the book, and I'd rather tell you that plainly than have you wonder.</p>
+</div></section>
+
+<section class="join" id="play-early"><div class="in">
+<h2>Fancy playing it early?</h2>
+<p>I'm looking for YouTubers, streamers, writers and indie game fans who'd like early access to the Act I demo. The game is in English, but parlo anche italiano, so say hello in either.</p>
+<a class="big" href="mailto:hello@lbysoftware.co.uk?subject=The%20Vibronian%20Chronicle">hello@lbysoftware.co.uk</a>
+</div></section>
+</main>
+<footer><img src="images/lby-logo.png" width="420" height="225" loading="lazy" alt="Look Behind You Software">
+<p>Made with 💙 in Scotland<br>© 2026 Look Behind You Software Ltd · <a href="https://lbysoftware.co.uk/">lbysoftware.co.uk</a></p></footer>
+<script>
+// Clips load and play as they come into view. Pausing one by hand keeps it paused.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
+  if (!isIntersecting) target.pause();
+  else if (!target.dataset.held) target.play().catch(() => {});
+}), {threshold: .25});
+document.querySelectorAll('.clip').forEach(clip => {
+  const video = clip.querySelector('video');
+  if (still) video.dataset.held = 1;
+  video.onplaying = () => clip.classList.add('on');
+  video.onpause = () => clip.classList.remove('on');
+  clip.querySelector('button').onclick = () => {
+    if (video.paused) { delete video.dataset.held; video.play(); }
+    else { video.dataset.held = 1; video.pause(); }
+  };
+  seen.observe(video);
+});
+</script>
+</body></html>
