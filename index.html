@@ -60,6 +60,7 @@ video{display:block;width:100%;height:auto;background:#000}
 .shops{background:var(--slate)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.5vw,36px);margin-top:clamp(36px,4.5vw,64px)}
 .early{margin:1rem 0 0;font-weight:600;text-shadow:0 1px 8px #000}
+.made{align-items:start}.made .aside{line-height:1.3}
 .join{background:var(--lamp);color:#1a120a}.join a{color:inherit;font-weight:600}
 .join .big{display:inline-block;margin-top:.5rem;padding:.6em 1.2em;background:#1a120a;color:var(--cream);text-decoration:none}.join .big:hover{background:#38270f}
 .join .big:focus-visible{outline-color:#1a120a}
@@ -130,10 +131,18 @@ html{scroll-behavior:smooth}
 <div class="pair"><figure><div class="clip low"><video src="video/highland-fighters.mp4" poster="video/highland-fighters.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Two pixel art fighters trade blows in a rainy Glasgow square"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Highland Fighters. A square go in the square.</figcaption></figure><figure><div class="clip low"><video src="video/capibaras.mp4" poster="video/capibaras.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A capybara runs and jumps along a quay past large pelicans"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Capibaras. The pelicans are friendly.</figcaption></figure></div>
 </div></section>
 
-<section><div class="in">
-<h2>How it's made</h2>
-<p>Hello, I'm Ste, an Italian dad living in Scotland. The game comes from a book I spent four years writing, which is due out in 2027.</p>
-<p>I'm a solo developer and I use AI as a production tool. It's how one person can build a world this size. The story, the humour and the characters come from the book, and I'd rather tell you that plainly than have you wonder.</p>
+<section id="how-its-made"><div class="in split made">
+<div><h2>How it's made</h2>
+<p class="aside">This isn't an AI idea. It's a book I spent four years writing.</p></div>
+<div>
+<p>Hello, I'm Ste, an Italian dad living in Scotland, and I'm making this game on my own.</p>
+<p>Most people hear “AI-assisted indie game” and switch off. Honestly, I don't blame them. There's a lot of rushed, soulless stuff out there, so I'd rather tell you plainly how this one is made than have you wonder.</p>
+<p>The book came first, and it's due out in 2027. Alice, Cala Sorn, the locals, the daft jokes and the reasons behind the old legends all come from there.</p>
+<p>AI is my production tool. It helps me paint the scenes and build the game, and it's how one person can make a world this size. It doesn't decide what the story is or what's funny. I choose what goes in, I fix what's wrong, and plenty ends up in the bin.</p>
+<p>Act I is almost ready. It'll come to Steam as a fully playable demo, with a Kickstarter soon after to help fund the rest of Alice's journey.</p>
+<p>If AI in games isn't for you, I understand. If you're curious, come and have a wander, then judge it by how it feels to play.</p>
+<p>I'm pouring my heart and soul into it, and I'm sure you'll feel that as the story unfolds.</p>
+</div>
 </div></section>
 
 <section class="join" id="play-early"><div class="in">
