@@ -67,6 +67,9 @@ video{display:block;width:100%;height:auto;background:#000}
 .clip.on button::before{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
 .clip button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 .shops{background:var(--slate)}
+.landscape-clip{aspect-ratio:16/8;overflow:hidden;background:var(--night)}
+.landscape-clip video{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.12)}
+.landscape-clip button{z-index:1}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.5vw,36px);margin-top:clamp(36px,4.5vw,64px)}
 .early{margin:1rem 0 0;font-weight:600;text-shadow:0 1px 8px #000}
 .made{align-items:start}.made .aside{line-height:1.3}
@@ -135,9 +138,12 @@ html{scroll-behavior:smooth}
 <div class="pair"><figure><img src="images/hatbucks.webp" width="1400" height="788" loading="lazy" alt="Alice waves to the owner of a shop full of hats with a coffee machine on the counter"><figcaption>Hatbucks</figcaption></figure><figure><img src="images/dae-it-yerself.webp" width="1400" height="788" loading="lazy" alt="Alice in a hardware shop lined with tools, with the shopkeeper at his workbench"><figcaption>Dae It Yerself</figcaption></figure></div>
 </div></section>
 
-<section class="band"><img src="images/lighthouse.webp" width="1400" height="788" loading="lazy" alt="A stone causeway leading to the lighthouse at sunset">
-<div class="under"><h2>Then it takes you travelling</h2>
-<p>Across its five acts, Alice's journey takes you all over Scotland, from Staffa to the Scottish Borders, through Argyll, Mull and beyond. Discover its real places, myths and legends, and travel along real train lines and ferry crossings. If you fall for somewhere in the game, you can go and stand there yourself. Bring a jacket.</p></div></section>
+<section><div class="in"><h2>Then it takes you travelling</h2>
+<p>Across its five acts, Alice's journey takes you all over Scotland, from Staffa to the Scottish Borders, through Argyll, Mull and beyond. Discover its real places, myths and legends, and travel along real train lines and ferry crossings. If you fall for somewhere in the game, you can go and stand there yourself. Bring a jacket.</p>
+<div class="pair">
+<figure><div class="clip landscape-clip"><video src="video/wreck-shingle.mp4" poster="video/wreck-shingle.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Rain falls on two weathered shipwrecks on the shingle beach, with waterfalls and waves in the distance"></video><button type="button" aria-label="Play or pause the shipwreck coastline"></button></div><figcaption>The wreck-strewn shore, inspired by the Scottish islands.</figcaption></figure>
+<figure><div class="clip landscape-clip"><video src="video/sea-cave.mp4" poster="video/sea-cave.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Waves break beyond a sea cave, with a waterfall on the rocky shoreline"></video><button type="button" aria-label="Play or pause the sea cave"></button></div><figcaption>A quiet moment beneath the cliffs.</figcaption></figure>
+</div></div></section>
 
 <section class="shops"><div class="in">
 <h2>There are games inside the game</h2>
@@ -147,8 +153,8 @@ html{scroll-behavior:smooth}
 </div></section>
 
 <section id="how-its-made"><div class="in split made">
-<div><h2>How it's made</h2>
-<p class="aside">A story almost four years in the writing. A love letter to the country I call home.</p></div>
+<div><h2>A love letter to Scotland</h2>
+<p class="aside">A story almost four years in the writing, inspired by the country I call home.</p></div>
 <div>
 <p>Hello, I'm Ste, an Italian dad living in Scotland, and I'm making this game on my own.</p>
 <p>The Vibronian Chronicle began long before I started building the game. It began as a book that took me almost four years to write, and is due out in 2027. From the beginning, I wanted to tell a story about friendship, exploration and the simple joy of being curious, woven through Scotland's myths and legends. Alice's adventure will unfold across five acts.</p>
