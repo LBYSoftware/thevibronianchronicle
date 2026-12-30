@@ -31,7 +31,16 @@ p{margin:0 0 1em;max-width:36em}p:last-child{margin-bottom:0}
 .aside{font:italic 400 1.35em/1.35 Fell,Georgia,serif;color:var(--lamp)}
 
 .hero{position:relative;min-height:min(100svh,1000px);display:flex;align-items:center;overflow:hidden}
-.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:76% 50%}
+.hero-art.clip{position:absolute;inset:0;overflow:hidden}
+.hero-art img,.hero-art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 50%;background:transparent}
+.hero-art video{opacity:0;pointer-events:none;mask-image:linear-gradient(90deg,transparent 43%,#000 59%),linear-gradient(180deg,#000 84%,transparent 98%);mask-composite:intersect}
+.hero-art.on video{opacity:1}
+.hero-art button{z-index:3}
+.hero::after{pointer-events:none}
+.hero .title{z-index:2}
+.hero .hero-art{z-index:0}
+.hero-art button{position:absolute;top:auto;bottom:24px;right:24px;z-index:3}
+
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1016d9 0,#0c101699 38%,transparent 66%),linear-gradient(0deg,var(--night) 0,transparent 22%)}
 .title{position:relative;z-index:1;padding:var(--rim);width:min(100%,780px)}
 h1{margin:0;font:500 clamp(2.5rem,6.1vw,5rem)/1 Cinzel,Georgia,serif;text-shadow:0 3px 18px #000}
@@ -71,10 +80,13 @@ html{scroll-behavior:smooth}
 @media(max-width:820px){
 .hero{display:block;min-height:0}
 .title{padding-bottom:0}
-.hero>img{position:static;height:auto;aspect-ratio:4/5;object-position:79% 50%;margin-top:-20px}
+.hero-art.clip{position:relative;inset:auto;width:100%;aspect-ratio:4/5;margin-top:-20px}
+.hero-art img,.hero-art video{object-position:79% 50%}
+.hero-art video{mask-image:linear-gradient(90deg,transparent 4%,#000 25%),linear-gradient(180deg,#000 78%,transparent 96%);mask-composite:intersect}
+.hero-art button{bottom:22px;right:16px}
 .hero{display:flex;flex-direction:column-reverse}
 .hero::after{background:linear-gradient(0deg,var(--night) 0,transparent 14%)}
-.hero>img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+.hero-art{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
 .early{position:relative;z-index:2}
 .split,.split.flip,.pair{grid-template-columns:1fr}.split.flip>div{order:0}
 .band>img,.band video{height:auto;aspect-ratio:4/3}
@@ -84,13 +96,14 @@ html{scroll-behavior:smooth}
 </head>
 <body>
 <header class="hero">
-<img src="images/alice-overlooking-cala-sorn.webp" width="1672" height="941" alt="Alice, with long red hair, and her cat Callum look out over the harbour village of Cala Sorn at dusk" fetchpriority="high">
+<div class="hero-art clip low"><img src="images/alice-overlooking-cala-sorn.webp" width="1672" height="941" alt="Alice, with long red hair, and her cat Callum look out over the harbour village of Cala Sorn at dusk" fetchpriority="high">
+<video src="video/menu-preview.mp4" width="1280" height="720" muted loop playsinline preload="none" aria-hidden="true"></video><button type="button" aria-label="Play or pause the animated Cala Sorn scenery"></button></div>
 <div class="title">
 <h1><small>The</small>Vibronian Chronicle</h1>
 <svg class="waves" viewBox="0 0 220 104" aria-hidden="true"><path d="M12 34 C45 3 75 7 110 23 C146 40 177 37 208 10 C184 46 149 55 108 37 C73 21 43 19 12 34 Z"/><path d="M8 57 C42 25 74 29 109 45 C146 62 178 60 212 31 C187 69 150 78 107 59 C73 44 41 42 8 57 Z"/><path d="M13 79 C47 48 78 51 112 66 C148 82 177 80 207 55 C184 88 149 96 110 80 C77 66 46 64 13 79 Z"/></svg>
-<p class="aside">Get lost in Scotland without leaving the sofa. Midges not included.</p>
-<p class="soon">Act I demo coming soon to Steam</p>
-<p class="early"><a href="#play-early">Want to play it early?</a></p>
+<p class="aside">Live and breathe Scotland through its places, myths and legends. Midges not included.</p>
+<p class="soon">Act I demo coming soon</p>
+<p class="early"><a href="https://lbysoftware.itch.io/">Follow us on itch.io</a> · <a href="#play-early">Want to play it early?</a></p>
 </div>
 </header>
 <main>
@@ -102,7 +115,8 @@ html{scroll-behavior:smooth}
 <div class="split">
 <div><h2>Wander about. Poke your nose in.</h2>
 <p>The Vibronian Chronicle is a point-and-click adventure. You explore painted scenes, talk to people, pick things up, solve puzzles and piece together what's going on.</p>
-<p>Take your time. The kettle's on, the neighbours are out for a blether, and nobody's rushing you.</p></div>
+<p>Take your time. The kettle's on, the neighbours are out for a blether, and nobody's rushing you.</p>
+<p>The village is alive, right down to its tiniest details: rain falling from leaves, a robin splashing in a fountain, waves rolling into the harbour, a snail crawling along a wall. Stop and watch, interact with the animals, get to know the locals, and keep an eye out for the things you might otherwise walk past.</p></div>
 <figure><div class="clip"><video src="video/village-square.mp4" poster="video/village-square.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A man walks a small black dog across the wet village square in front of the shops"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>The square. The postbox feels the cold.</figcaption></figure>
 </div>
 <div class="pair"><figure><div class="clip"><video src="video/shop-chat.mp4" poster="video/shop-chat.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Alice asks the shopkeeper about toasted oats and learns the traditional ones came from Birmingham"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>“Those ‘traditional’ ones? Have a look at the back, hen. They came from Birmingham.”</figcaption></figure><figure><div class="clip"><video src="video/carrick-lane.mp4" poster="video/carrick-lane.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Rain falls on a stone cottage with a lit lantern, and a tabby cat sits on the doorstep"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Callum. He turns up wherever he likes.</figcaption></figure></div>
@@ -123,31 +137,35 @@ html{scroll-behavior:smooth}
 
 <section class="band"><img src="images/lighthouse.webp" width="1400" height="788" loading="lazy" alt="A stone causeway leading to the lighthouse at sunset">
 <div class="under"><h2>Then it takes you travelling</h2>
-<p>Later acts leave the village and head out across Scotland, on real train lines and real ferry crossings. If you fall for somewhere in the game, you can go and stand there yourself. Bring a jacket.</p></div></section>
+<p>Across its five acts, Alice's journey takes you all over Scotland, from Staffa to the Scottish Borders, through Argyll, Mull and beyond. Discover its real places, myths and legends, and travel along real train lines and ferry crossings. If you fall for somewhere in the game, you can go and stand there yourself. Bring a jacket.</p></div></section>
 
 <section class="shops"><div class="in">
 <h2>There are games inside the game</h2>
 <p>If you grew up with cassette loading screens, dial-up and a Turbo button nobody could explain, there's a lot tucked away in here for you. That includes whole games you can sit down and play.</p>
+<p>There are Easter eggs, badges and special badges to discover too. Some are only awarded if you choose to do something optional, so your curiosity might take you somewhere you never expected.</p>
 <div class="pair"><figure><div class="clip low"><video src="video/highland-fighters.mp4" poster="video/highland-fighters.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Two pixel art fighters trade blows in a rainy Glasgow square"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Highland Fighters. A square go in the square.</figcaption></figure><figure><div class="clip low"><video src="video/capibaras.mp4" poster="video/capibaras.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="A capybara runs and jumps along a quay past large pelicans"></video><button type="button" aria-label="Play or pause this clip"></button></div><figcaption>Capibaras. The pelicans are friendly.</figcaption></figure></div>
 </div></section>
 
 <section id="how-its-made"><div class="in split made">
 <div><h2>How it's made</h2>
-<p class="aside">This isn't an AI idea. It's a book I spent four years writing.</p></div>
+<p class="aside">A story almost four years in the writing. A love letter to the country I call home.</p></div>
 <div>
 <p>Hello, I'm Ste, an Italian dad living in Scotland, and I'm making this game on my own.</p>
+<p>The Vibronian Chronicle began long before I started building the game. It began as a book that took me almost four years to write, and is due out in 2027. From the beginning, I wanted to tell a story about friendship, exploration and the simple joy of being curious, woven through Scotland's myths and legends. Alice's adventure will unfold across five acts.</p>
+<p>Scotland is the country I call home, and the world of the game comes from my own love of exploring it. Its locations are inspired by my travels, my own paintings and the photographs I've taken along the way. From Staffa to the Scottish Borders, from St Conan's Kirk on Loch Awe to the King's Cave, the shipwrecks of Mull, the Old Man of Storr, Dunoon and countless other places across Argyll and beyond, there is a little piece of the Scotland I've experienced in Alice's world.</p>
+<p>Even Cala Sorn, which doesn't exist on a map, is made of places, moments and memories that do. I want you to feel the sea air, hear the rain, sit for a while watching the water, meet its wonderfully peculiar inhabitants and discover why this country means so much to me. That's why even the smallest details matter, from the robin at the wee fountain to the village coming to life around you.</p>
 <p>Most people hear “AI-assisted indie game” and switch off. Honestly, I don't blame them. There's a lot of rushed, soulless stuff out there, so I'd rather tell you plainly how this one is made than have you wonder.</p>
-<p>The book came first, and it's due out in 2027. Alice, Cala Sorn, the locals, the daft jokes and the reasons behind the old legends all come from there.</p>
-<p>AI is my production tool. It helps me paint the scenes and build the game, and it's how one person can make a world this size. It doesn't decide what the story is or what's funny. I choose what goes in, I fix what's wrong, and plenty ends up in the bin.</p>
-<p>Act I is almost ready. It'll come to Steam as a fully playable demo, with a Kickstarter soon after to help fund the rest of Alice's journey.</p>
+<p>The book came first. Alice, the people she meets, the daft jokes and the reasons behind the old legends all come from there. AI is my production tool. It helps me paint the scenes and build the game, and it's how one person can make a world this size. It doesn't decide what the story is or what's funny. I choose what goes in, I fix what's wrong, and plenty ends up in the bin.</p>
+<p>Act I is almost ready. The fully playable demo will come to Steam and itch.io, with a Kickstarter soon after to help fund the rest of Alice's journey.</p>
 <p>If AI in games isn't for you, I understand. If you're curious, come and have a wander, then judge it by how it feels to play.</p>
-<p>I'm pouring my heart and soul into it, and I'm sure you'll feel that as the story unfolds.</p>
+<p>I'm pouring my heart and soul into this. I hope that somewhere along the way you'll fall in love with Scotland a little more, and that Alice's story will stay with you long after you've closed the game.</p>
 </div>
 </div></section>
 
 <section class="join" id="play-early"><div class="in">
 <h2>Fancy playing it early?</h2>
 <p>I'm looking for YouTubers, streamers, writers and indie game fans who'd like early access to the Act I demo. The game is in English, but parlo anche italiano, so say hello in either.</p>
+<a class="big" href="https://lbysoftware.itch.io/">Follow us on itch.io</a>
 <a class="big" href="mailto:hello@lbysoftware.co.uk?subject=The%20Vibronian%20Chronicle">hello@lbysoftware.co.uk</a>
 </div></section>
 </main>
@@ -155,7 +173,7 @@ html{scroll-behavior:smooth}
 <p>Made with 💙 in Scotland<br>© 2026 Look Behind You Software Ltd · <a href="https://lbysoftware.co.uk/">lbysoftware.co.uk</a></p></footer>
 <script>
 // Clips load and play as they come into view. Pausing one by hand keeps it paused.
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(navigator.connection?.saveData);
 const seen = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
   if (!isIntersecting) target.pause();
   else if (!target.dataset.held) target.play().catch(() => {});
@@ -166,7 +184,7 @@ document.querySelectorAll('.clip').forEach(clip => {
   video.onplaying = () => clip.classList.add('on');
   video.onpause = () => clip.classList.remove('on');
   clip.querySelector('button').onclick = () => {
-    if (video.paused) { delete video.dataset.held; video.play(); }
+    if (video.paused) { delete video.dataset.held; video.play().catch(() => {}); }
     else { video.dataset.held = 1; video.pause(); }
   };
   seen.observe(video);
